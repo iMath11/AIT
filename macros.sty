@@ -1,0 +1,297 @@
+% ==============================================
+% macros-clean.sty — consolidated, de-duplicated, safe
+% Author: lvphong + ChatGPT (refactor)
+% ==============================================
+\ProvidesPackage{macros-clean}[2025/10/31 v1.0 consolidated math macros]
+
+% ================== Engine & Language ==================
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[utf8]{inputenc}
+  \RequirePackage[T5]{fontenc} % Vietnamese (pdfLaTeX)
+\fi
+\RequirePackage[english]{babel}
+\RequirePackage{csquotes}
+
+% ================== Page Setup ==================
+\RequirePackage[a4paper,left=3cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% ================== Core Packages ==================
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{amsmath,amsthm,amsfonts,amssymb,amscd,mathtools}
+\RequirePackage{bm}
+\RequirePackage{mathrsfs}
+\RequirePackage{thmtools}
+\RequirePackage{enumitem}
+\RequirePackage{microtype}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{caption}
+\RequirePackage{etoolbox} % for \AtBeginEnvironment
+
+% ================== Hyperref & Cleveref ==================
+% Brand colors
+\definecolor{amcsblue}{RGB}{0,87,166}
+\definecolor{amcsdark}{RGB}{51,51,51}
+
+\RequirePackage[
+  bookmarksnumbered,
+  colorlinks,
+  linkcolor=amcsblue,
+  citecolor=amcsblue,
+  urlcolor=amcsblue,
+  pdfpagelabels=true,
+  plainpages=false
+]{hyperref}
+
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+
+% ================== Typography & Lists ==================
+\microtypesetup{protrusion=true,expansion=true}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\captionsetup{labelfont=bf,skip=4pt,position=top}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% ================== Theorem System ==================
+% One shared counter per section
+\declaretheorem[name=Theorem,numberwithin=section]{theorem}
+\declaretheorem[name=Lemma,sibling=theorem]{lemma}
+\declaretheorem[name=Proposition,sibling=theorem]{proposition}
+\declaretheorem[name=Corollary,sibling=theorem]{corollary}
+
+\declaretheorem[name=Definition,style=definition,sibling=theorem]{definition}
+\declaretheorem[name=Example,style=definition,sibling=theorem]{example}
+\declaretheorem[name=Exercise,style=definition,sibling=theorem]{exercise}
+\declaretheorem[name=Problem,style=definition,sibling=theorem]{problem}
+\declaretheorem[name=Conjecture,style=definition,sibling=theorem]{conjecture}
+\declaretheorem[name=Criterion,style=definition,sibling=theorem]{criterion}
+
+\declaretheorem[name=Remark,style=remark,sibling=theorem]{remark}
+\declaretheorem[name=Conclusion,style=remark,sibling=theorem]{conclusion}
+\declaretheorem[name=Summary,style=remark,sibling=theorem]{summary}
+
+% Proof variants
+\newenvironment{proofsketch}{\begin{proof}[Proof sketch]}{\end{proof}}
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+
+% ================== Cleveref Names ==================
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\crefname{example}{Example}{Examples}
+\crefname{exercise}{Exercise}{Exercises}
+\crefname{remark}{Remark}{Remarks}
+\crefname{problem}{Problem}{Problems}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{equation}{Equation}{Equations}
+
+% ================== Operators & Sets ==================
+% --- Category/linear algebra ---
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Ob}{Ob}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ad}{ad}
+
+% --- Algebraic geometry / scheme theory ---
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Quot}{Quot}
+\DeclareMathOperator*{\colim}{colim}
+
+% --- Number theory and cohomology ---
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Sha}{Sha}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Norm}{N}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Br}{Br}
+
+% --- Invariant theory / representation theory ---
+\DeclareMathOperator{\Disc}{Disc}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\Rep}{Rep}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\U}{U}
+
+% --- Homological algebra ---
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+
+% --- Miscellany ---
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\rel}{rel}
+\DeclareMathOperator{\LES}{LES}
+\DeclareMathOperator{\SES}{SES}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Quad}{Quad}
+\DeclareMathOperator{\Avg}{Avg}
+% --- Local and adelic notation ---
+\newcommand{\Adele}{\mathbb{A}}
+\newcommand{\Af}{\mathbb{A}_f}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\m}{\mathfrak{m}}
+\DeclareMathOperator{\ordp}{ord_{\mathfrak{p}}}
+
+% --- Blackboard bold / calligraphic shortcuts ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\kk}{\mathbf{k}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\scrF}{\mathscr{F}}
+% ================== New shorthands used in Sections I–IV ==================
+% Paste into your \newcommand block (ensure no duplicate definitions).
+
+% Loci/status flags
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\reg}{\mathrm{reg}}
+
+% Averages and labels
+% \newcommand{\Avg}{\mathop{\mathrm{Avg}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+
+% Indicator function
+\newcommand{\ind}{\mathbf{1}}
+
+% Fraktur alias (works with \frak g or \frak{g})
+% \newcommand{\frak}[1]{\mathfrak{#1}}
+
+% Old AMS alias for \mathbb (so \Bbb P == \mathbb{P})
+% \newcommand{\Bbb}{\mathbb}
+% Optional: a direct alias if you prefer \bbP in text/math
+\newcommand{\bbP}{\mathbb{P}}
+
+% Calligraphic conveniences used in devissage & stacks
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calQ}{\mathcal{Q}}
+\newcommand{\calS}{\mathcal{S}}
+
+% --- Group schemes ---
+\newcommand{\Gm}{\mathbf{G}_m}
+\newcommand{\Ga}{\mathbf{G}_a}
+
+% --- Cohomology shorthands ---
+\newcommand{\Hh}{H}  % use \Hh^i(X,−)
+\newcommand{\Hone}{H^1}
+\newcommand{\Htwo}{H^2}
+\DeclareMathOperator{\fppf}{fppf}
+\DeclareMathOperator{\et}{\acute{e}t}
+\newcommand{\Shaone}{\Sha^1}
+
+% --- AIT specific ---
+\newcommand{\DiscPol}{\Disc}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Mass}{Mass}
+\DeclareMathOperator{\Height}{H}
+\newcommand{\DeltaInv}{\Delta}
+
+% ================== Delimiters ==================
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\inner}{\langle}{\rangle}
+\DeclarePairedDelimiter{\braces}{\lbrace}{\rbrace}
+\DeclarePairedDelimiter{\bracks}{\lbrack}{\rbrack}
+\DeclarePairedDelimiterX{\set}[1]{\lbrace}{\rbrace}{\, #1 \,}
+
+% ================== Text helpers ==================
+\newcommand{\myterm}[1]{\textbf{#1}}
+\newcommand{\ie}{i.e.,\ }
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\wrt}{w.r.t.\ }
+
+% ================== Arrows & Formatting helpers ==================
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\isoto}{\xrightarrow{\sim}}
+
+% ================== Asymptotic notation ==================
+\newcommand{\bigO}[1]{O\!\left(#1\right)}
+\newcommand{\llangle}{\langle\!\langle}
+\newcommand{\rrangle}{\rangle\!\rangle}
+
+% ================== Auto-Label (safe defaults) ==================
+% Auto-create labels of the form "prefix:number" at the start of environments.
+% Enabled by default; toggle with \amcs@autolabelfalse if needed.
+\makeatletter
+\newif\ifamcs@autolabel
+\amcs@autolabeltrue
+
+\newcommand{\AutoLabelEnv}[3]{% #1 env, #2 prefix, #3 counter
+  \ifamcs@autolabel
+    \AtBeginEnvironment{#1}{%
+      \protected@edef\__amcs@autokey{#2:\csname the#3\endcsname}%
+      \label{\__amcs@autokey}%
+    }%
+  \fi
+}
+\makeatother
+
+% Theorem-like (share counter 'theorem')
+\AutoLabelEnv{theorem}{thm}{theorem}
+\AutoLabelEnv{lemma}{lem}{theorem}
+\AutoLabelEnv{proposition}{prop}{theorem}
+\AutoLabelEnv{corollary}{cor}{theorem}
+\AutoLabelEnv{definition}{def}{theorem}
+\AutoLabelEnv{example}{exa}{theorem}
+\AutoLabelEnv{exercise}{ex}{theorem}
+\AutoLabelEnv{remark}{rmk}{theorem}
+\AutoLabelEnv{problem}{prob}{theorem}
+\AutoLabelEnv{conjecture}{conj}{theorem}
+\AutoLabelEnv{criterion}{crit}{theorem}
+
+% Equations: only for single-numbered 'equation'
+\AutoLabelEnv{equation}{eq}{equation}
+% (Advanced users may enable align/gather/multline at own risk.)
+
+\endinput
